@@ -1,0 +1,14 @@
+{
+  "name": "North Sea",
+  "dataColors": [
+    "#4361A0",
+    "#008477",
+    "#DD803A",
+    "#753B69",
+    "#22364B",
+    "#89BDB4"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#123350",
+  "tableAccent": "#008477"
+}

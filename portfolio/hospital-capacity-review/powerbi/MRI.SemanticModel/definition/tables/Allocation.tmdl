@@ -1,0 +1,119 @@
+table Allocation
+	lineageTag: b745477f-9c25-5c5d-b147-b6545f0b2943
+
+	measure 'Long waits' = SUM(Allocation[over_13w])
+		formatString: #,0
+		lineageTag: 3ae3a0bb-6c29-51ca-ad19-7c65fe426384
+
+	measure 'Activity matches' = SUMX(Allocation, MIN(Allocation[over_13w], Allocation[activity_slots]))
+		formatString: #,0
+		lineageTag: cfd6c527-383d-5593-9ceb-ada0baa63499
+
+	measure 'Priority matches' = SUMX(Allocation, MIN(Allocation[over_13w], Allocation[long_wait_slots]))
+		formatString: #,0
+		lineageTag: 78e0a6c2-110b-55a4-beef-e9a539d887d0
+
+	measure 'Extra matches' = [Priority matches] - [Activity matches]
+		formatString: #,0
+		lineageTag: a623309b-a231-54be-9635-4a4fef862f38
+
+	measure 'Coverage' = DIVIDE([Priority matches], [Long waits])
+		formatString: 0.0%
+		lineageTag: bbf98b29-9294-548c-a75e-f89541ade522
+
+	measure 'Capacity' = SUM(Allocation[cap_5pct])
+		formatString: #,0
+		lineageTag: 9a16fe05-e58e-5033-8936-59775f625e3a
+
+	measure 'Unmatched' = [Long waits] - [Priority matches]
+		formatString: #,0
+		lineageTag: ad793831-2906-5414-a553-75e4c11d0b06
+
+	measure 'Slots moved' = SUM(Allocation[long_wait_slots]) - SUM(Allocation[activity_slots])
+		formatString: +#,0;-#,0;0
+		lineageTag: 45923dca-0221-5f1a-af12-84938915256c
+
+	column code
+		dataType: string
+		lineageTag: e2e315e5-bdae-599a-b4cd-34ae6c1b0e38
+		summarizeBy: none
+		sourceColumn: code
+
+	column Provider
+		dataType: string
+		lineageTag: be00fc78-9179-5871-be26-c31efe062436
+		summarizeBy: none
+		sourceColumn: board
+
+	column waiting
+		dataType: int64
+		lineageTag: ecdde656-be9c-5937-bb9d-6d495a13d1ad
+		summarizeBy: none
+		sourceColumn: waiting
+
+	column over_6w
+		dataType: int64
+		lineageTag: 7c8f3f57-2322-5ace-8b05-c6082912ec57
+		summarizeBy: none
+		sourceColumn: over_6w
+
+	column over_13w
+		dataType: int64
+		lineageTag: c4f6f674-c4e1-5138-a964-c2631b1d90e8
+		summarizeBy: none
+		sourceColumn: over_13w
+
+	column median_tests
+		dataType: int64
+		lineageTag: e3abba7e-cfa9-5d0c-838a-9ccb612ada8b
+		summarizeBy: none
+		sourceColumn: median_tests
+
+	column cap_5pct
+		dataType: int64
+		lineageTag: 64c366f2-1e63-5fbd-bdfa-e4e97edd7f9f
+		summarizeBy: none
+		sourceColumn: cap_5pct
+
+	column activity_slots
+		dataType: int64
+		lineageTag: 17128d3b-8524-5e4d-a249-d567106aa120
+		summarizeBy: none
+		sourceColumn: activity_slots
+
+	column long_wait_slots
+		dataType: int64
+		lineageTag: 6ef253eb-c4f6-55d5-bac3-32bac257aef1
+		summarizeBy: none
+		sourceColumn: long_wait_slots
+
+	partition Allocation = m
+		mode: import
+		source =
+				let
+				    Data = #table(
+				        type table [code = text, board = text, waiting = Int64.Type, over_6w = Int64.Type, over_13w = Int64.Type, median_tests = Int64.Type, cap_5pct = Int64.Type, activity_slots = Int64.Type, long_wait_slots = Int64.Type],
+				        {
+				            // CSV rows begin
+				            {"S08000031", "Greater Glasgow and Clyde", 7339, 1561, 569, 4519, 225, 107, 225},
+				            {"S08000024", "Lothian", 3668, 633, 138, 2511, 125, 60, 71},
+				            {"S08000030", "Tayside", 2862, 789, 75, 1826, 91, 43, 38},
+				            {"S08000020", "Grampian", 2176, 391, 57, 1642, 82, 39, 29},
+				            {"S08000028", "Western Isles", 230, 121, 44, 52, 2, 1, 2},
+				            {"S08000022", "Highland", 993, 372, 40, 546, 27, 13, 21},
+				            {"S08000019", "Forth Valley", 1149, 187, 13, 892, 44, 21, 7},
+				            {"SB0801", "Golden Jubilee National Hospital", 285, 56, 5, 172, 8, 4, 3},
+				            {"S08000015", "Ayrshire and Arran", 1297, 149, 1, 1003, 50, 24, 1},
+				            {"S08000025", "Orkney", 74, 18, 1, 73, 3, 2, 1},
+				            {"S08000026", "Shetland", 90, 43, 1, 98, 4, 2, 1},
+				            {"S08000029", "Fife", 1473, 221, 1, 1408, 70, 33, 1},
+				            {"S08000016", "Borders", 368, 1, 0, 568, 28, 13, 0},
+				            {"S08000017", "Dumfries and Galloway", 411, 8, 0, 389, 19, 9, 0},
+				            {"S08000032", "Lanarkshire", 1708, 259, 0, 1240, 62, 29, 0}
+				            // CSV rows end
+				        }
+				    )
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

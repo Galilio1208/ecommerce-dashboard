@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="666" viewBox="0 0 1100 666" role="img">
+<title>Where could 400 extra MRI slots go?</title>
+<desc>Long waits rose in Greater Glasgow and Clyde as they fell elsewhere. Provisional allocation under a 5% capacity limit.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#14344f">
+<rect x="0" y="0" width="1100" height="666" fill="#ffffff"/>
+<rect x="0" y="0" width="1100" height="125" fill="#102c44"/>
+<text x="38" y="40" text-anchor="start" font-size="17" font-weight="700" fill="#95dfd2">MRI     /     NHS SCOTLAND     /     31 OCT 2026</text>
+<text x="36" y="94" text-anchor="start" font-size="43" font-weight="700" fill="#ffffff">Where could 400 extra MRI slots go?</text>
+<text x="38" y="177" text-anchor="start" font-size="24" font-weight="700" fill="#14344f">Long waits shifted towards Glasgow</text>
+<text x="38" y="209" text-anchor="start" font-size="18" font-weight="400" fill="#496278">Open MRI waits of 92 days or more</text>
+<rect x="38" y="243" width="20" height="5" fill="#00766f"/>
+<text x="66" y="252" text-anchor="start" font-size="17" font-weight="700" fill="#00766f">Greater Glasgow and Clyde</text>
+<rect x="310" y="243" width="20" height="5" fill="#4967ac"/>
+<text x="338" y="252" text-anchor="start" font-size="17" font-weight="700" fill="#4967ac">Rest of Scotland</text>
+<rect x="88" y="498.0" width="374" height="1" fill="#d8e3ec"/>
+<text x="74" y="504.0" text-anchor="end" font-size="16" font-weight="400" fill="#496278">0</text>
+<rect x="88" y="446.0" width="374" height="1" fill="#d8e3ec"/>
+<text x="74" y="452.0" text-anchor="end" font-size="16" font-weight="400" fill="#496278">200</text>
+<rect x="88" y="394.0" width="374" height="1" fill="#d8e3ec"/>
+<text x="74" y="400.0" text-anchor="end" font-size="16" font-weight="400" fill="#496278">400</text>
+<rect x="88" y="342.0" width="374" height="1" fill="#d8e3ec"/>
+<text x="74" y="348.0" text-anchor="end" font-size="16" font-weight="400" fill="#496278">600</text>
+<rect x="88" y="290.0" width="374" height="1" fill="#d8e3ec"/>
+<text x="74" y="296.0" text-anchor="end" font-size="16" font-weight="400" fill="#496278">800</text>
+<text x="89" y="527" text-anchor="middle" font-size="16" font-weight="400" fill="#496278">May</text>
+<text x="163" y="527" text-anchor="middle" font-size="16" font-weight="400" fill="#496278">Jun</text>
+<text x="237" y="527" text-anchor="middle" font-size="16" font-weight="400" fill="#496278">Jul</text>
+<text x="311" y="527" text-anchor="middle" font-size="16" font-weight="400" fill="#496278">Aug</text>
+<text x="385" y="527" text-anchor="middle" font-size="16" font-weight="400" fill="#496278">Sep</text>
+<text x="459" y="527" text-anchor="middle" font-size="16" font-weight="400" fill="#496278">Oct</text>
+<polyline points="89,411.42 163,415.32 237,408.82 311,396.08 385,375.02 459,350.06" fill="none" stroke="#00766f" stroke-width="4" />
+<circle cx="89" cy="411.42" r="5" fill="#00766f"/>
+<circle cx="163" cy="415.32" r="5" fill="#00766f"/>
+<circle cx="237" cy="408.82" r="5" fill="#00766f"/>
+<circle cx="311" cy="396.08" r="5" fill="#00766f"/>
+<circle cx="385" cy="375.02" r="5" fill="#00766f"/>
+<circle cx="459" cy="350.06" r="5" fill="#00766f"/>
+<text x="473" y="357.06" text-anchor="start" font-size="19" font-weight="700" fill="#00766f">569</text>
+<polyline points="89,318.34 163,327.18 237,330.82 311,363.32 385,373.98 459,400.24" fill="none" stroke="#4967ac" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="89" cy="318.34" r="5" fill="#4967ac"/>
+<circle cx="163" cy="327.18" r="5" fill="#4967ac"/>
+<circle cx="237" cy="330.82" r="5" fill="#4967ac"/>
+<circle cx="311" cy="363.32" r="5" fill="#4967ac"/>
+<circle cx="385" cy="373.98" r="5" fill="#4967ac"/>
+<circle cx="459" cy="400.24" r="5" fill="#4967ac"/>
+<text x="473" y="407.24" text-anchor="start" font-size="19" font-weight="700" fill="#4967ac">376</text>
+<rect x="544" y="156" width="1" height="376" fill="#d8e3ec"/>
+<text x="578" y="177" text-anchor="start" font-size="24" font-weight="700" fill="#14344f">Provisional split by provider</text>
+<text x="578" y="209" text-anchor="start" font-size="18" font-weight="400" fill="#496278">Extra slots capped at 5% of recent activity</text>
+<text x="578" y="262" text-anchor="start" font-size="16" font-weight="700" fill="#496278">PROVIDER</text>
+<text x="914" y="262" text-anchor="end" font-size="16" font-weight="700" fill="#496278">92+ DAYS</text>
+<text x="1056" y="262" text-anchor="end" font-size="16" font-weight="700" fill="#496278">SLOTS</text>
+<rect x="942" y="281" width="75.0" height="13" fill="#94d4c9"/>
+<rect x="568" y="269" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="295" text-anchor="start" font-size="18" font-weight="700" fill="#14344f">Greater Glasgow &amp; Clyde</text>
+<text x="914" y="295" text-anchor="end" font-size="18" font-weight="400" fill="#14344f">569</text>
+<text x="1056" y="295" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">225</text>
+<rect x="942" y="319" width="23.7" height="13" fill="#94d4c9"/>
+<rect x="568" y="307" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="333" text-anchor="start" font-size="18" font-weight="400" fill="#14344f">Lothian</text>
+<text x="914" y="333" text-anchor="end" font-size="18" font-weight="400" fill="#14344f">138</text>
+<text x="1056" y="333" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">71</text>
+<rect x="942" y="357" width="12.7" height="13" fill="#94d4c9"/>
+<rect x="568" y="345" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="371" text-anchor="start" font-size="18" font-weight="400" fill="#14344f">Tayside</text>
+<text x="914" y="371" text-anchor="end" font-size="18" font-weight="400" fill="#14344f">75</text>
+<text x="1056" y="371" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">38</text>
+<rect x="942" y="395" width="9.7" height="13" fill="#94d4c9"/>
+<rect x="568" y="383" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="409" text-anchor="start" font-size="18" font-weight="400" fill="#14344f">Grampian</text>
+<text x="914" y="409" text-anchor="end" font-size="18" font-weight="400" fill="#14344f">57</text>
+<text x="1056" y="409" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">29</text>
+<rect x="942" y="433" width="7.0" height="13" fill="#94d4c9"/>
+<rect x="568" y="421" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="447" text-anchor="start" font-size="18" font-weight="400" fill="#14344f">Highland</text>
+<text x="914" y="447" text-anchor="end" font-size="18" font-weight="400" fill="#14344f">40</text>
+<text x="1056" y="447" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">21</text>
+<rect x="942" y="471" width="5.3" height="13" fill="#94d4c9"/>
+<rect x="568" y="459" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="485" text-anchor="start" font-size="18" font-weight="400" fill="#14344f">Other providers</text>
+<text x="914" y="485" text-anchor="end" font-size="18" font-weight="400" fill="#14344f">66</text>
+<text x="1056" y="485" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">16</text>
+<rect x="568" y="498" width="502" height="36" fill="#e6f5f2"/>
+<rect x="568" y="497" width="502" height="1" fill="#d8e3ec"/>
+<text x="578" y="523" text-anchor="start" font-size="18" font-weight="700" fill="#14344f">Scotland</text>
+<text x="914" y="523" text-anchor="end" font-size="18" font-weight="700" fill="#14344f">945</text>
+<text x="1056" y="523" text-anchor="end" font-size="18" font-weight="700" fill="#00766f">400</text>
+<rect x="0" y="558" width="1100" height="108" fill="#e6f5f2"/>
+<text x="38" y="608" text-anchor="start" font-size="39" font-weight="700" fill="#00766f">+116</text>
+<text x="155" y="604" text-anchor="start" font-size="21" font-weight="700" fill="#14344f">potential matches to long waits compared with allocation by activity (284).</text>
+<text x="155" y="634" text-anchor="start" font-size="17" font-weight="400" fill="#496278">Public Health Scotland  /  Illustrative scenario. Clinical eligibility and staffing require review.</text>
+</g></svg>

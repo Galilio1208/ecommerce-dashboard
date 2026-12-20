@@ -1,0 +1,16 @@
+code,board,waiting,over_6w,over_13w,median_tests,cap_5pct,activity_slots,long_wait_slots
+S08000031,Greater Glasgow and Clyde,7339,1561,569,4519,225,107,225
+S08000024,Lothian,3668,633,138,2511,125,60,71
+S08000030,Tayside,2862,789,75,1826,91,43,38
+S08000020,Grampian,2176,391,57,1642,82,39,29
+S08000028,Western Isles,230,121,44,52,2,1,2
+S08000022,Highland,993,372,40,546,27,13,21
+S08000019,Forth Valley,1149,187,13,892,44,21,7
+SB0801,Golden Jubilee National Hospital,285,56,5,172,8,4,3
+S08000015,Ayrshire and Arran,1297,149,1,1003,50,24,1
+S08000025,Orkney,74,18,1,73,3,2,1
+S08000026,Shetland,90,43,1,98,4,2,1
+S08000029,Fife,1473,221,1,1408,70,33,1
+S08000016,Borders,368,1,0,568,28,13,0
+S08000017,Dumfries and Galloway,411,8,0,389,19,9,0
+S08000032,Lanarkshire,1708,259,0,1240,62,29,0
