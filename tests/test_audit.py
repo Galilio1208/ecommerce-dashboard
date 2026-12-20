@@ -1,0 +1,65 @@
+import unittest
+from hashlib import sha256
+from xml.etree import ElementTree
+
+import pandas as pd
+
+import audit
+
+
+class MarginTests(unittest.TestCase):
+    def test_precision_boundary(self):
+        df = pd.DataFrame(dict(sales=[100., 100.], margin=[.1, .1], profit=[10.05, 10.051],
+                               units=[1, 1], price=[100., 90.]))
+        result = audit.annotate(df)
+        self.assertEqual(result.margin_flag.tolist(), [False, True])
+        self.assertEqual(result.price_flag.tolist(), [False, True])
+
+    def test_invalid_denominator(self):
+        df = pd.DataFrame(dict(sales=[0.], units=[1], price=[1.]))
+        with self.assertRaises(ValueError):
+            audit.annotate(df)
+
+
+class WorkbookTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        d, cls.pivots = audit.load()
+        cls.d = audit.annotate(d)
+        cls.tables = audit.reports(cls.d)
+
+    def test_pivots_match_and_detect_a_changed_card(self):
+        self.assertEqual(len(audit.check_pivots(self.d, self.pivots)), 64)
+        bad = self.pivots.copy()
+        bad["KPI"] = list(bad["KPI"])
+        bad["KPI"][0] = (0,) + bad["KPI"][0][1:]
+        with self.assertRaisesRegex(ValueError, "KPI"):
+            audit.check_pivots(self.d, bad)
+
+    def test_conflicting_statuses(self):
+        by_scope = self.tables["scope"].set_index("scope")
+        self.assertEqual(by_scope.at["Mixed status IDs", "order_ids"], 17507)
+        self.assertEqual(by_scope.at["COMPLETE rows", "order_ids"], 22102)
+        self.assertEqual(by_scope.at["All rows of ID are COMPLETE", "order_ids"], 10242)
+        self.assertEqual(self.tables["status"].rows.sum(), len(self.d))
+
+    def test_reconciliation(self):
+        total = self.tables["scope"].iloc[0]
+        self.assertAlmostEqual(total.implied_less_recorded, 360387.14, places=2)
+        self.assertAlmostEqual(total.weighted_margin_pct - total.profit_sales_pct,
+                               total.implied_less_recorded * 100 / total.sales)
+        self.assertEqual(self.d.margin_flag.sum(), 7416)
+        self.assertEqual(self.d.price_flag.sum(), 20815)
+        self.assertFalse((self.d.margin_flag & ~self.d.price_flag).any())
+        self.assertEqual(self.d.loc[self.d.margin_flag, "category"].nunique(), 3)
+
+    def test_committed_outputs(self):
+        for name, table in self.tables.items():
+            saved = pd.read_csv(audit.REPORTS / f"{name}.csv")
+            pd.testing.assert_frame_equal(table.reset_index(drop=True), saved, atol=.000051, rtol=0)
+        ElementTree.parse(audit.REPORTS / "margin.svg")
+        self.assertEqual(sha256(audit.SOURCE.read_bytes()).hexdigest(), audit.SOURCE_SHA)
+
+
+if __name__ == "__main__":
+    unittest.main()

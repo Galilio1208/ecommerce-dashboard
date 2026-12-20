@@ -1,0 +1,4 @@
+margin_flag,price_flag,rows,sales,profit,implied_less_recorded
+False,False,89949,18171091.8413,1962782.5130,-47.3493
+False,True,13399,2898815.0791,316162.6202,-7.5030
+True,True,7416,5404752.0000,216929.2494,360441.9946
