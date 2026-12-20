@@ -1,6 +1,6 @@
 # Ecommerce margin audit
 
-[![Verify analysis](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md)
+[![Verify analysis](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md) · [Live dashboard](https://galilio1208.github.io/Galilio1208/dashboards/ecommerce.html)
 
 **Saurabh Malik** · [Data and business analysis portfolio](https://github.com/Galilio1208)
 
@@ -37,8 +37,11 @@ Run from this directory with Python 3.11 or 3.12. The code checks the source che
 ```sh
 python -m pip install -r requirements.txt
 python audit.py
+python dashboard.py
 python -m unittest discover -s tests -v
 ```
 
 - [64 Excel checks](reports/pivot_checks.csv) compare saved values with calculations from the Data tab. The monthly pivot combines both years. Country shares use the displayed top ten as their denominator. The US represents 24.77% of that group and 14.02% of all sales.
 - [Row checks](reports/exceptions.csv) allow half the last recorded decimal place in margin, or 0.05 percentage points, plus a floating-point allowance. All 7,416 margin exceptions also differ by more than $0.01 on `Sales` versus `Product Price × Order Quantity`. Another 13,399 rows fail only the price check. These are review flags because the source lacks a pricing specification.
+
+The [dashboard generator](dashboard.py) embeds the checked reports in a [self-contained HTML file](dashboard.html). Download it to explore the results offline.
