@@ -1,5 +1,7 @@
 # Ecommerce margin audit
 
+[![Verify analysis](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md)
+
 **Saurabh Malik** · [Data and business analysis portfolio](https://github.com/Galilio1208)
 
 [Excel dashboard](Ecommerce_Dashboard.xlsx) · [Dashboard preview](images/dashboard-overview.png) · [Original project report](docs/Ecommerce_Dashboard_Report.pdf) · [Reconciliation results](reports/scope.csv)
