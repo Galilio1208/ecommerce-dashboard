@@ -1,110 +1,28 @@
-# Ecommerce Sales Analysis Dashboard
+# Ecommerce sales and profitability
 
-📄 Detailed Report: [View Project Report](docs/Ecommerce_Dashboard_Report.pdf)
+**Saurabh Malik** · [Data and business analysis portfolio](portfolio/) · [MRI capacity planning](portfolio/hospital-capacity-review/) · [Electricity peak response](portfolio/grid-peak-planning/)
 
-📊 Multi-sheet Excel analysis covering trends, segments, geography, and performance metrics.
+[Excel workbook](Ecommerce_Dashboard.xlsx) · [Project report](docs/Ecommerce_Dashboard_Report.pdf) · [KPI cards](images/kpi-cards.png)
 
----
+## Which margin should finance use?
 
-## Project Overview
-The Ecommerce Sales Analysis Dashboard is an Excel-based data analytics project designed to analyze ecommerce performance across multiple dimensions such as sales trends, customer segments, geographic distribution, and product performance.
+The dashboard shows **$26,474,659 in sales** and **$2,495,874 in profit**. That gives a **9.43%** margin on total sales. The 10.86% card answers a different question. Its pivot table averages the margin recorded on each row, giving a small sale the same weight as a large one.
 
-Instead of a single dashboard, this project uses multiple analytical sheets to break down different aspects of the business and provide detailed insights.
+Use the ratio of total profit to total sales for a portfolio review. Keep the average row margin for comparisons within a similar order mix. The 1.43 percentage point gap is a reason to check the contribution of high-value orders.
 
----
+![Ecommerce sales, profit, monthly trend, markets and product categories](images/dashboard-overview.png)
 
-## Objectives
-- Analyze overall sales performance
-- Identify top-performing products/customers
-- Understand customer segmentation
-- Explore geographic sales distribution
-- Study sales trends over time
+## How to investigate the gap
 
----
+1. Open the Excel dashboard and confirm the order-status filter. Agree with finance which cancellations, pending orders and other statuses belong in recognised sales.
+2. Hold dates and order status constant. Compare [customer segments](images/segment.png), then split each by [market](images/market.png) and [country](images/country.png). Use the same profit and sales filters for each comparison.
+3. Check the [monthly sales trend](images/trend.png) and product mix. Before recommending a promotion, calculate profit per unit and verify how discounts and shipping costs enter the profit field.
 
-## Tools Used
-- Microsoft Excel
-- Pivot Tables
-- Pivot Charts
-- Data Cleaning
-- Analytical Reporting
+The dashboard uses Excel pivot tables, charts, a timeline and slicers. The order quantity card sums units. Use a distinct order identifier if the question is about order count.
 
----
+## Other case studies
 
-## Dataset
-The dataset includes ecommerce transaction data such as:
-- Order Date
-- Sales
-- Quantity
-- Customer Segment
-- Country / Market
-- Product Category
-
----
-
-## Analysis Breakdown (Sheets)
-
-- **Dashboard Overview** – High-level summary of metrics  
-- **KPI Cards** – Key performance indicators  
-- **Country Analysis** – Sales distribution by country  
-- **Customer Segment Analysis** – Segment-wise performance  
-- **Market Distribution** – Market contribution analysis  
-- **Trend Analysis** – Sales trends over time  
-
----
-
-## Project Preview
-
-### Dashboard Overview
-![Dashboard](images/dashboard-overview.png)
-
-### KPI Cards
-![KPI](images/kpi-cards.png)
-
-### Country Analysis
-![Country](images/country.png)
-
-### Customer Segment
-![Segment](images/segment.png)
-
-### Market Distribution
-![Market](images/market.png)
-
-### Trend Analysis
-![Trend](images/trend.png)
-
----
-
-## Documentation
-
-📄 [Project Overview PDF](docs/Ecommerce_Dashboard_Report.pdf)
-
----
-
-## Key Insights
-- A small number of products/customers contribute significantly to revenue  
-- Sales performance varies across countries and markets  
-- Customer segments show distinct purchasing behavior  
-- Trends highlight time-based and seasonal patterns  
-
----
-
-## Files Included
-- `Ecommerce_Dashboard.xlsx`
-- `README.md`
-- `images/`
-- `docs/`
-
----
-
-## Skills Demonstrated
-- Data Analysis  
-- Excel Reporting  
-- Multi-dimensional Analysis  
-- Data Visualization  
-- Business Insight Generation  
-
----
-
-## Conclusion
-This project demonstrates how Excel can be used to perform detailed ecommerce analysis across multiple dimensions using structured sheets and visual reporting techniques.
+| Study | Decision | Tools |
+| --- | --- | --- |
+| [Scottish MRI capacity](portfolio/hospital-capacity-review/) | Where could extra sessions reach the most long waits? | Python, SQL, Power BI, Excel |
+| [California electricity demand](portfolio/grid-peak-planning/) | When does avoiding a large loss justify more event calls? | Python, SQL, Tableau, Excel |
