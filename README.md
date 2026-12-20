@@ -1,6 +1,6 @@
 # Ecommerce sales and profitability
 
-**Saurabh Malik** · [Data and business analysis portfolio](portfolio/) · [MRI capacity planning](portfolio/hospital-capacity-review/) · [Electricity peak response](portfolio/grid-peak-planning/)
+**Saurabh Malik** · [Data and business analysis portfolio](https://github.com/Galilio1208) · [MRI capacity planning](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) · [Electricity peak response](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
 
 [Excel workbook](Ecommerce_Dashboard.xlsx) · [Project report](docs/Ecommerce_Dashboard_Report.pdf) · [KPI cards](images/kpi-cards.png)
 
@@ -24,5 +24,5 @@ The dashboard uses Excel pivot tables, charts, a timeline and slicers. The order
 
 | Study | Decision | Tools |
 | --- | --- | --- |
-| [Scottish MRI capacity](portfolio/hospital-capacity-review/) | Where could extra sessions reach the most long waits? | Python, SQL, Power BI, Excel |
-| [California electricity demand](portfolio/grid-peak-planning/) | When does avoiding a large loss justify more event calls? | Python, SQL, Tableau, Excel |
+| [Scottish MRI capacity](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) | Where could extra sessions reach the most long waits? | Python, SQL, Power BI, Excel |
+| [California electricity demand](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics) | When does avoiding a large loss justify more event calls? | Python, SQL, Tableau, Excel |
