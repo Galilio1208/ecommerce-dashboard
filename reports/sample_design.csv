@@ -1,0 +1,10 @@
+category,bucket,selected,mixed_status
+Camping & Hiking,both,4,2
+Camping & Hiking,neither,3,1
+Camping & Hiking,price_only,3,3
+Cardio Equipment,both,4,1
+Cardio Equipment,neither,3,2
+Cardio Equipment,price_only,3,2
+Water Sports,both,4,3
+Water Sports,neither,3,2
+Water Sports,price_only,3,2

@@ -54,8 +54,28 @@ def snapshot():
     for row in categories + scopes + statuses:
         if not 0 <= row["margin_flags"] <= row["price_flags"] <= row["rows"] or row["sales"] <= 0:
             raise ValueError("Unexpected flag counts or sales")
+    basis = [{k: v if k == "basis" else float(v) for k, v in row.items()}
+             for row in read("basis_comparison")]
+    if len(basis) != 3 or any(
+        b["rows"] != total["rows"] or
+        b["exceptions"] != total["margin_flags"] + b["flags_added"] - b["flags_cleared"]
+        for b in basis
+    ):
+        raise ValueError("Unreconciled denominator alternatives")
+    slices = read("scope_categories")
+    ranks = {}
+    for key in dict.fromkeys(r["scope"] for r in slices):
+        control = next(r for r in scopes if r["scope"] == key)
+        selected = [r for r in slices if r["scope"] == key]
+        if sum(int(r["rows"]) for r in selected) != control["rows"] or abs(
+            sum(float(r["signed_difference"]) for r in selected) - control["implied_less_recorded"]
+        ) > .005:
+            raise ValueError("Unreconciled category snapshot")
+        ranks[key] = sorted(selected, key=lambda r: int(r["absolute_rank"]))[:3]
+    if len(ranks) != 4:
+        raise ValueError("Expected four inclusion rules")
     return dict(categories=categories, scopes=scopes, statuses=statuses, grain=grain,
-                checks=len(checks))
+                checks=len(checks), basis=basis, ranks=ranks)
 
 
 PAGE = r"""<!doctype html>
@@ -100,6 +120,10 @@ select,button,summary{cursor:pointer}button{border:0;background:transparent}butt
 .board{display:flex;flex-direction:column}.detail{order:-1}#category{display:none}.panel{width:100%}.mobile{display:block;width:100%;margin:7px 0 15px}
 .scopegrid{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 1fr}.summary>div:last-child{grid-column:1/-1}.summary strong{font-size:17px}.tool input{width:44%}.title{flex-wrap:wrap}.eyebrow{letter-spacing:1.15px}
 .legend{gap:6px 12px}.wrap{padding:0 13px}h1{font-size:30px}h2{font-size:20px}header{padding:18px 0}.compare{font-size:13px}.note{font-size:13px}.detail .row{gap:6px}.scopegrid b{font-size:18px}}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin-top:12px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right}
+thead{background:#edf5f3}th:first-child,td:first-child{text-align:left}
+#scoperank{margin-top:16px}#basis{margin-top:17px}
 </style>
 </head>
 <body>
@@ -150,13 +174,23 @@ select,button,summary{cursor:pointer}button{border:0;background:transparent}butt
 <p id="overlap"></p>
 <p><b>Reconciliation.</b> The workbook card averages row margins. The weighted margin instead divides the sum of each row’s margin times Sales by total Sales. Subtract recorded profit from that implied profit to get the signed dollar gap. Opposing differences can cancel. This comparison establishes no financial loss.</p>
 </details>
+<section class="panel" id="basis">
+<div class="eyebrow">Accounting policy &nbsp; / &nbsp; All rows</div>
+<h2>Would a different sales basis reconcile more rows?</h2>
+<p class="quiet">Hold recorded profit and each row’s margin constant. Change the denominator and compare with the Sales baseline. Absolute differences sum the magnitude of each row’s discrepancy before offsets.</p>
+<div class="tablewrap"><table><thead><tr><th>Denominator</th><th>Flags</th><th>Cleared</th><th>Added</th><th>Profit / basis</th><th>Net gap</th><th>Absolute differences</th></tr></thead><tbody id="policy"></tbody></table></div>
+<div class="note"><b>Hold pricing approval.</b> Sales has the fewest exceptions. Order Item Total has the smallest sum of absolute differences. Confirm the governing definition, line IDs and ledger amounts before choosing a basis.</div>
+</section>
 <section class="panel" id="scope">
 <div class="eyebrow">Separate sensitivity check</div>
 <div class="row"><h2>Which rows should finance include?</h2>
 <select id="rule" aria-label="Choose a reporting scope"></select></div>
-<p class="quiet">This selection changes only the figures below. The workbook reports provide separate category and status totals, so the category analysis always includes all statuses.</p>
+<p class="quiet">This selection changes only the figures below. The category queue above always uses all statuses. Four inclusion rules also have category rankings computed directly from workbook rows.</p>
 <div class="scopegrid" id="scopegrid" aria-live="polite"></div>
 <p id="difference"></p>
+<div id="scoperank"><h3>Three largest absolute gaps for this scope</h3>
+<div class="tablewrap"><table><thead><tr><th>Category</th><th>Rows</th><th>Margin flags</th><th>Recorded margin</th><th>Signed gap</th></tr></thead><tbody id="top"></tbody></table></div>
+</div>
 <p class="quiet" id="warning"></p>
 </section>
 <footer id="source"></footer>
@@ -256,6 +290,15 @@ find("quick").onchange=()=>pick(all.find(r=>r.category===find("quick").value));
 find("overlap").textContent="All "+number(total.margin_flags)+" margin flags also fail the price check. Another "+number(total.price_flags-total.margin_flags)+" rows fail only the price check. The stacked bar counts each row once.";
 find("warning").textContent=number(report.grain.multiple_status)+" IDs span several statuses. Never add distinct IDs across groups. Profit is summed at row level as in Excel. Confirm it is additive before sign-off.";
 find("source").textContent="Source · Ecommerce_Dashboard.xlsx   /   "+number(total.rows)+" rows   /   "+report.checks+" saved pivot values reconciled   /   USD";
+function tableRow(target,values){
+ const row=block("tr",null);
+ for(const value of values)row.append(block("td",value));
+ find(target).append(row);
+}
+for(const r of report.basis){
+ tableRow("policy",[r.basis,number(r.exceptions),number(r.flags_cleared),number(r.flags_added),
+  pct(r.profit_basis_pct),cash(r.signed_difference),cash(r.absolute_difference)]);
+}
 const scopes=[...report.scopes,...report.statuses];
 scopes.forEach((r,i)=>find("rule").add(new Option(r.scope||"Status · "+r.status,String(i))));
 function showScope(){
@@ -265,6 +308,13 @@ function showScope(){
   ["Rows",number(r.rows)],["Distinct order IDs",number(r.order_ids)],["Recorded sales",cash(r.sales)],["Recorded profit",cash(r.profit)],
   ["Row mean",pct(r.mean_margin_pct)],["Weighted margin",pct(r.weighted_margin_pct)],["Profit / sales",pct(r.profit_sales_pct)],["Signed gap",cash(r.implied_less_recorded,2)]
  ])field("scopegrid",title,v);
+ const ranks=report.ranks[r.scope]||[];
+ find("scoperank").hidden=!ranks.length;
+ find("top").replaceChildren();
+ for(const item of ranks){
+  tableRow("top",[item.category,number(+item.rows),number(+item.margin_flags),
+   pct(+item.recorded_pct),cash(+item.signed_difference,2)]);
+ }
  const change=r.profit_sales_pct-total.profit_sales_pct;
  find("difference").textContent=number(r.margin_flags)+" margin flags and "+number(r.price_flags)+" price flags. "+
  (r===total?"All nine statuses are included.":pct(100*r.sales/total.sales)+" of full sales remain. Profit / sales changes by "+(change>0?"+":"")+change.toFixed(2)+" percentage points versus all rows.");

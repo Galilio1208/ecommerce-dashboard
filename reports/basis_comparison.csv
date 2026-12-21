@@ -1,0 +1,4 @@
+basis,rows,amount,exceptions,flags_cleared,flags_added,profit_basis_pct,signed_difference,absolute_difference
+Sales,110764,26474658.9203,7416,0,0,9.4274,360387.1423,1081722.2186
+Order Item Total,110764,20721843.7969,103320,470,96374,12.0447,-237016.5962,707356.7156
+Product Price x Quantity,110764,33306204.5280,15553,5119,13256,7.4937,1112087.8643,3233905.7183

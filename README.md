@@ -1,5 +1,7 @@
 # Ecommerce margin audit
 
+[Interactive case study](https://galilio1208.github.io/Galilio1208/cases/ecommerce.html) · [2-minute walkthrough](https://galilio1208.github.io/Galilio1208/cases/ecommerce.html#film) · [Implementation and acceptance tests](IMPLEMENTATION.md)
+
 [![Verify analysis](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/ecommerce-dashboard/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md) · [Live dashboard](https://galilio1208.github.io/Galilio1208/dashboards/ecommerce.html)
 
 **Saurabh Malik** · [Data and business analysis portfolio](https://github.com/Galilio1208)
@@ -9,6 +11,8 @@
 **Review Cardio Equipment before changing prices.** It leads recorded sales at $4.66 million. Its sales-weighted margin is 10.63%, yet recorded profit divided by sales is only 5.00%. The underlying fields need reconciliation before either figure can guide a promotion.
 
 ![Of the 1.43 percentage point gap, sales weighting explains 0.07 points and field differences explain 1.36. Cardio Equipment has 4,816 exceptions.](reports/margin.svg)
+
+**The priority survives four inclusion rules.** Cardio Equipment remains first by the magnitude of its net gap even when every row of an order must be complete. A global switch to Product Price × Quantity would clear 5,119 flags and introduce 13,256 others. Compare [three candidate bases](reports/basis_comparison.csv), [four category rankings](reports/scope_categories.csv) and the [private ledger reconciliation process](IMPLEMENTATION.md#private-reconciliation-and-uat).
 
 ## Why the card differs from the totals
 

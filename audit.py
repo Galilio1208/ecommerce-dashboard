@@ -7,6 +7,8 @@ from warnings import catch_warnings, filterwarnings
 import pandas as pd
 from openpyxl import load_workbook
 
+from controls import pricing_reports
+
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "Ecommerce_Dashboard.xlsx"
 REPORTS = ROOT / "reports"
@@ -133,6 +135,7 @@ def reports(d):
         rows=("sales", "size"), sales=("sales", "sum"), profit=("profit", "sum"),
         implied_less_recorded=("gap", "sum")
     ).reset_index()
+    result.update(pricing_reports(d, scopes))
     return result
 
 

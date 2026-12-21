@@ -53,6 +53,27 @@ class WorkbookTests(unittest.TestCase):
         self.assertFalse((self.d.margin_flag & ~self.d.price_flag).any())
         self.assertEqual(self.d.loc[self.d.margin_flag, "category"].nunique(), 3)
 
+    def test_scope_ranking_and_basis(self):
+        scoped = self.tables["scope_categories"]
+        leaders = scoped[scoped.absolute_rank == 1]
+        self.assertEqual(leaders.category.tolist(), ["Cardio Equipment"] * 4)
+        for label, group in scoped.groupby("scope"):
+            control = self.tables["scope"].set_index("scope").loc[label]
+            self.assertEqual(group.rows.sum(), control.rows)
+            self.assertAlmostEqual(group.signed_difference.sum(), control.implied_less_recorded, places=5)
+        bases = self.tables["basis_comparison"]
+        self.assertEqual(bases.exceptions.tolist(), [7416, 103320, 15553])
+        self.assertTrue((bases.exceptions == 7416 - bases.flags_cleared + bases.flags_added).all())
+
+    def test_private_sample_coverage(self):
+        from controls import review_sample
+        sample = review_sample(self.d)
+        self.assertEqual(len(set(sample.data_row)), 30)
+        self.assertEqual(sample.bucket.value_counts().to_dict(),
+                         {"both": 12, "price_only": 9, "neither": 9})
+        self.assertTrue((sample.groupby("category").size() == 10).all())
+        self.assertTrue((sample.index + 2 == sample.data_row).all())
+
     def test_committed_outputs(self):
         for name, table in self.tables.items():
             saved = pd.read_csv(audit.REPORTS / f"{name}.csv")

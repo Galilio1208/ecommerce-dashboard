@@ -1,0 +1,4 @@
+fields,distinct_combinations,rows_sharing_key
+order_id,41029,97733
+order_id + category,97896,24660
+order_id + category + status + units + price + sales + item_total,110764,0
